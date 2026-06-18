@@ -9,10 +9,11 @@
 - 👤 个人简介与时间线
 - ⚡ 技能栈展示
 - 💼 项目作品集
-- 📝 博客文章（Markdown/MDX）
+- 📝 博客文章（Markdown）
 - 📷 照片相册（瀑布流 + 灯箱）
 - 📱 响应式设计，完美适配手机端
 - ✨ 流畅的滚动动画
+- 🔐 后台管理系统
 
 ## 快速开始
 
@@ -26,57 +27,66 @@ npm run dev
 # 打开浏览器访问 http://localhost:3000
 ```
 
-## 如何修改内容
+## 后台管理系统
 
-**只需要编辑一个文件：** `src/lib/config.ts`
+网站所有内容可以通过后台管理，无需改代码。
 
-在这里修改你的：
-- 姓名、头像、简介、标签
-- 社交媒体链接（GitHub、微信、QQ、邮箱）
-- 人生时间线
-- 项目列表
-- 技能图标
-- 相册照片
-- 页脚版权和 ICP 备案信息
+### 首次使用
 
-## 如何添加博客文章
-
-1. 在 `src/lib/config.ts` 中添加文章元数据（标题、日期、摘要、标签）
-2. 在 `src/content/blog/` 下创建 `[文章名].mdx` 文件
-
-示例：
-```markdown
----
-title: "我的文章标题"
-date: "2025-06-15"
-tags: ["技术", "教程"]
-excerpt: "文章摘要..."
----
-
-# 正文内容
-
-用 Markdown 写就好！
+1. 初始化数据库（导入初始数据）：
+```bash
+npx tsx src/lib/db/seeds.ts
 ```
 
-## 如何替换图片
+2. 启动开发服务器：
+```bash
+npm run dev
+```
 
-- 头像：放到 `public/img/avatar.png`
-- 微信/QQ二维码：放到 `public/img/wxzsm.jpg` 和 `public/img/qq1.jpg`
-- 项目封面：放到 `public/img/` 下
-- 相册照片：放到 `public/gallery/` 下
+3. 访问 http://localhost:3000/admin 进入后台
+
+4. 默认登录密码：`admin123`（可在 `.env.local` 中修改 `ADMIN_PASSWORD`）
+
+### 后台功能
+
+- **概览** — 管理入口仪表盘
+- **基本信息** — 修改昵称、简介、社交链接、页脚等
+- **时间线** — 增删改人生里程碑事件
+- **项目作品** — 管理项目卡片（标题、描述、链接、标签）
+- **技能** — 添加/删除技能图标
+- **相册** — 管理照片（上传、分类、排序）
+- **博客文章** — 创建/编辑/删除文章（支持 Markdown）
+
+### 修改密码
+
+登录后在基本信息页面可以修改相关配置。如需修改管理员密码，可以手动在数据库中更新。
+
+## 如何修改内容
+
+### 方式一：后台管理（推荐）
+
+访问 `/admin`，通过网页表单直接修改所有内容。
+
+### 方式二：编辑配置文件（备用）
+
+编辑 `src/lib/config.ts`，修改后重启开发服务器即可生效。
 
 ## 部署到 Vercel
 
 1. 将项目推送到 GitHub
 2. 登录 [Vercel](https://vercel.com)
 3. 点击 "New Project"，导入你的仓库
-4. Vercel 会自动检测 Next.js，点击 "Deploy"
-5. 等待 ~2 分钟，获得你的公网链接
+4. 在 Environment Variables 中添加：
+   - `ADMIN_PASSWORD` — 你的后台登录密码
+   - `JWT_SECRET` — 随机字符串（用于会话签名）
+5. Vercel 会自动检测 Next.js，点击 "Deploy"
+6. 部署完成后访问 `/admin`，首次使用需运行种子脚本初始化数据库
 
 ## 技术栈
 
-- **框架**: Next.js 15 (App Router)
+- **框架**: Next.js 16 (App Router)
 - **样式**: Tailwind CSS v4
 - **动画**: Framer Motion
-- **博客**: MDX
+- **数据库**: Turso (libSQL/SQLite)
+- **认证**: bcrypt + JWT
 - **图标**: Lucide React

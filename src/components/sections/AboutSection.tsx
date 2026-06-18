@@ -2,13 +2,22 @@
 
 import { motion } from "framer-motion";
 import { MapPin, GraduationCap, Cake, User } from "lucide-react";
-import { siteConfig } from "@/lib/config";
 import GlassCard from "@/components/ui/GlassCard";
 import TimelineItem from "@/components/ui/TimelineItem";
 
-export default function AboutSection() {
-  const { location, school, age, gender, occupation, description, timeline } = siteConfig;
+interface AboutSectionProps {
+  location: string;
+  school: string;
+  age: string;
+  gender: string;
+  occupation: string;
+  description: string;
+  timeline: { year: string; event: string }[];
+}
 
+export default function AboutSection({
+  location, school, age, gender, occupation, description, timeline,
+}: AboutSectionProps) {
   const infoItems = [
     { icon: <MapPin size={16} />, label: location, show: !!location },
     { icon: <GraduationCap size={16} />, label: school, show: !!school },
@@ -70,7 +79,7 @@ export default function AboutSection() {
               <div className="pl-2">
                 {timeline.map((item, i) => (
                   <TimelineItem
-                    key={item.year}
+                    key={`${item.year}-${i}`}
                     year={item.year}
                     event={item.event}
                     index={i}

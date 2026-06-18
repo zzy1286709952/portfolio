@@ -1,13 +1,20 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { siteConfig } from "@/lib/config";
 import { ChevronRight } from "lucide-react";
 import Link from "next/link";
 
-export default function GalleryPreviewSection() {
-  const { galleryPhotos } = siteConfig;
-  const previewPhotos = galleryPhotos.slice(0, 6);
+interface GalleryPreviewSectionProps {
+  photos: {
+    id: number;
+    image_url: string;
+    alt: string;
+    category: string;
+  }[];
+}
+
+export default function GalleryPreviewSection({ photos }: GalleryPreviewSectionProps) {
+  const previewPhotos = photos.slice(0, 6);
 
   return (
     <section id="gallery" className="py-20 px-4">
@@ -32,7 +39,7 @@ export default function GalleryPreviewSection() {
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
           {previewPhotos.map((photo, i) => (
             <motion.div
-              key={photo.src}
+              key={photo.id}
               initial={{ scale: 0.9, opacity: 0 }}
               whileInView={{ scale: 1, opacity: 1 }}
               viewport={{ once: true }}
@@ -40,7 +47,7 @@ export default function GalleryPreviewSection() {
               className="group relative overflow-hidden rounded-xl aspect-square"
             >
               <img
-                src={photo.src}
+                src={photo.image_url}
                 alt={photo.alt}
                 className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                 onError={(e) => {

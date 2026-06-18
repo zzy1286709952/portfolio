@@ -13,6 +13,7 @@ const navLinks = [
   { href: "#blog", label: "博客" },
   { href: "#gallery", label: "相册" },
   { href: "#contact", label: "联系" },
+  { href: "/admin", label: "管理", external: true },
 ];
 
 export default function Navbar() {
@@ -70,15 +71,25 @@ export default function Navbar() {
 
           {/* Desktop links */}
           <div className="hidden md:flex items-center gap-6">
-            {navLinks.map((link) => (
-              <button
-                key={link.href}
-                onClick={() => handleNavClick(link.href)}
-                className="text-sm text-current/70 hover:text-current transition-colors"
-              >
-                {link.label}
-              </button>
-            ))}
+            {navLinks.map((link) =>
+              link.external ? (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className="text-sm text-current/70 hover:text-current transition-colors"
+                >
+                  {link.label}
+                </Link>
+              ) : (
+                <button
+                  key={link.href}
+                  onClick={() => handleNavClick(link.href)}
+                  className="text-sm text-current/70 hover:text-current transition-colors"
+                >
+                  {link.label}
+                </button>
+              )
+            )}
             {/* Theme toggle */}
             <button
               onClick={toggleTheme}

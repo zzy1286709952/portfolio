@@ -2,7 +2,6 @@
 
 import { motion } from "framer-motion";
 import { Mail, MessageCircle, Send, Sparkles } from "lucide-react";
-import { siteConfig } from "@/lib/config";
 import SocialIcon from "@/components/ui/SocialIcon";
 
 const GitHubIcon = ({ size = 20 }: { size?: number }) => (
@@ -11,9 +10,22 @@ const GitHubIcon = ({ size = 20 }: { size?: number }) => (
   </svg>
 );
 
-export default function HeroSection() {
-  const { name, displayName, tagline, motto, avatar, tags, github, email, wechatQR, qqQR } = siteConfig;
+interface HeroSectionProps {
+  name: string;
+  displayName: string;
+  tagline: string;
+  motto: string;
+  avatar: string;
+  tags: string[];
+  github: string;
+  email: string;
+  wechatQR: string;
+  qqQR: string;
+}
 
+export default function HeroSection({
+  name, displayName, tagline, motto, avatar, tags, github, email, wechatQR, qqQR,
+}: HeroSectionProps) {
   const socials = [
     {
       href: github,

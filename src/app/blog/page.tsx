@@ -1,16 +1,18 @@
 import Link from "next/link";
-import { blogPosts } from "@/lib/config";
 import BlogCard from "@/components/ui/BlogCard";
 import { BookOpen } from "lucide-react";
+import { getBlogPosts } from "@/lib/data";
+import { blogPosts as fallbackPosts } from "@/lib/config";
 
 export const metadata = {
   title: "博客文章 — Ac",
   description: "我的文章和想法",
 };
 
-export default function BlogPage() {
-  const sortedPosts = [...blogPosts].sort(
-    (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()
+export default async function BlogPage() {
+  const posts = await getBlogPosts();
+  const sortedPosts = (posts.length > 0 ? posts : fallbackPosts).sort(
+    (a: any, b: any) => new Date(b.date).getTime() - new Date(a.date).getTime()
   );
 
   return (
@@ -23,7 +25,7 @@ export default function BlogPage() {
         </div>
 
         <div className="space-y-6">
-          {sortedPosts.map((post) => (
+          {sortedPosts.map((post: any) => (
             <BlogCard
               key={post.slug}
               title={post.title}

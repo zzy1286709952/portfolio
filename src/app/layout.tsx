@@ -1,18 +1,5 @@
 import type { Metadata } from "next";
-import { Noto_Sans_SC, Pacifico } from "next/font/google";
 import "./globals.css";
-
-const notoSans = Noto_Sans_SC({
-  variable: "--font-noto",
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "700"],
-});
-
-const pacifico = Pacifico({
-  variable: "--font-pacifico",
-  subsets: ["latin"],
-  weight: ["400"],
-});
 
 export const metadata: Metadata = {
   title: "Ac — 个人作品集",
@@ -27,7 +14,7 @@ export default function RootLayout({
   return (
     <html
       lang="zh-CN"
-      className={`${notoSans.variable} ${pacifico.variable}`}
+      className="dark"
       suppressHydrationWarning
     >
       <body className="min-h-screen flex flex-col bg-warm-cream text-warm-brown dark:bg-warm-dark dark:text-warm-cream-dark font-sans antialiased transition-colors duration-400">

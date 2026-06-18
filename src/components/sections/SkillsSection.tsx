@@ -1,26 +1,26 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { siteConfig } from "@/lib/config";
 import GlassCard from "@/components/ui/GlassCard";
 
-export default function SkillsSection() {
-  const { skills } = siteConfig;
+interface SkillsSectionProps {
+  skills: { id: number; name: string }[];
+}
 
-  // Skill icon mapping — using emoji/SVG fallbacks since skill-icons-ts wasn't available
-  const skillIcons: Record<string, string> = {
-    React: "⚛️",
-    NextJS: "▲",
-    Vue: "💚",
-    NodeJS: "🟢",
-    Python: "🐍",
-    Docker: "🐳",
-    Linux: "🐧",
-    Git: "📦",
-    TailwindCSS: "🎨",
-    MySQL: "🗄️",
-  };
+const skillIcons: Record<string, string> = {
+  React: "⚛️",
+  NextJS: "▲",
+  Vue: "💚",
+  NodeJS: "🟢",
+  Python: "🐍",
+  Docker: "🐳",
+  Linux: "🐧",
+  Git: "📦",
+  TailwindCSS: "🎨",
+  MySQL: "🗄️",
+};
 
+export default function SkillsSection({ skills }: SkillsSectionProps) {
   return (
     <section id="skills" className="py-20 px-4">
       <div className="max-w-4xl mx-auto">
@@ -36,7 +36,7 @@ export default function SkillsSection() {
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4">
           {skills.map((skill, i) => (
             <motion.div
-              key={skill}
+              key={skill.id}
               initial={{ scale: 0, opacity: 0 }}
               whileInView={{ scale: 1, opacity: 1 }}
               viewport={{ once: true }}
@@ -44,8 +44,8 @@ export default function SkillsSection() {
               whileHover={{ scale: 1.08 }}
             >
               <GlassCard className="flex flex-col items-center gap-2 py-6 cursor-default">
-                <span className="text-3xl">{skillIcons[skill] || "✨"}</span>
-                <span className="text-sm text-current/70">{skill}</span>
+                <span className="text-3xl">{skillIcons[skill.name] || "✨"}</span>
+                <span className="text-sm text-current/70">{skill.name}</span>
               </GlassCard>
             </motion.div>
           ))}

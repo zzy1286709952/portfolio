@@ -1,12 +1,21 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { siteConfig, blogPosts } from "@/lib/config";
 import BlogCard from "@/components/ui/BlogCard";
 import Link from "next/link";
 
-export default function BlogPreviewSection() {
-  const recentPosts = blogPosts.slice(0, 3);
+interface BlogPreviewSectionProps {
+  posts: {
+    slug: string;
+    title: string;
+    date: string;
+    excerpt: string;
+    tags: string[];
+  }[];
+}
+
+export default function BlogPreviewSection({ posts }: BlogPreviewSectionProps) {
+  const recentPosts = posts.slice(0, 3);
 
   return (
     <section id="blog" className="py-20 px-4">

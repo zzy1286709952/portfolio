@@ -1,12 +1,20 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { siteConfig } from "@/lib/config";
 import ProjectCard from "@/components/ui/ProjectCard";
 
-export default function ProjectsSection() {
-  const { projects } = siteConfig;
+interface ProjectsSectionProps {
+  projects: {
+    id: number;
+    title: string;
+    description: string;
+    link: string;
+    image_url: string;
+    tags: string[];
+  }[];
+}
 
+export default function ProjectsSection({ projects }: ProjectsSectionProps) {
   return (
     <section id="projects" className="py-20 px-4">
       <div className="max-w-6xl mx-auto">
@@ -32,7 +40,7 @@ export default function ProjectsSection() {
                 title={project.title}
                 description={project.description}
                 link={project.link}
-                image={project.image}
+                image={project.image_url}
                 tags={project.tags}
               />
             </motion.div>
