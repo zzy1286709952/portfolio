@@ -5,7 +5,17 @@ import { createSession, setSessionCookie } from "@/lib/admin/session";
 
 export async function POST(request: NextRequest) {
   try {
-    const { password } = await request.json();
+    const contentType = request.headers.get("content-type") || "";
+    let password: string;
+
+    if (contentType.includes("application/json")) {
+      const body = await request.json();
+      password = body.password;
+    } else {
+      const formData = await request.formData();
+      password = formData.get("password") as string;
+    }
+
     if (!password) {
       return NextResponse.json({ error: "请输入密码" }, { status: 400 });
     }
@@ -28,7 +38,7 @@ export async function POST(request: NextRequest) {
     const userId = (userResult.rows[0] as any).id;
     const token = await createSession(userId);
 
-    const response = NextResponse.json({ success: true });
+    const response = NextResponse.redirect(new URL("/admin/dashboard", request.url));
     setSessionCookie(response, token);
     return response;
   } catch (error) {
